@@ -67,9 +67,9 @@ function ScarcityBanner() {
   const s = String(seconds % 60).padStart(2, "0");
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-red-600 text-white text-center py-2.5 px-4 flex items-center justify-center gap-3 flex-wrap shadow-lg">
+    <div className="w-full bg-red-600 text-white text-center py-2.5 px-4 flex items-center justify-center gap-3 flex-wrap shadow-lg">
       <span className="text-sm sm:text-base font-bold tracking-wide uppercase">
-        🔥 Esta oferta é válida somente hoje!
+        Esta oferta é válida somente hoje!
       </span>
       <div className="flex items-center gap-1.5">
         {[h, m, s].map((unit, i) => (
@@ -529,7 +529,6 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen font-sans selection:bg-primary/20 selection:text-primary overflow-x-hidden">
       <ScarcityBanner />
-      <div className="pt-11">
       <Hero />
       <Problem />
       <SolutionAndContents />
@@ -615,7 +614,6 @@ export default function LandingPage() {
           </div>
         </DialogContent>
       </Dialog>
-      </div>
     </div>
   );
 }
