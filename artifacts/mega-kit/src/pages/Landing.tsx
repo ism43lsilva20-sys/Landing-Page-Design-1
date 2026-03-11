@@ -67,17 +67,17 @@ function ScarcityBanner() {
   const s = String(seconds % 60).padStart(2, "0");
 
   return (
-    <div className="w-full bg-red-600 text-white text-center py-2.5 px-4 flex items-center justify-center gap-3 flex-wrap shadow-lg">
-      <span className="text-sm sm:text-base font-bold tracking-wide uppercase">
+    <div className="w-full bg-red-600 text-white text-center py-1.5 px-4 flex items-center justify-center gap-2 shadow-md">
+      <span className="text-xs sm:text-sm font-bold tracking-wide uppercase whitespace-nowrap">
         Esta oferta é válida somente hoje!
       </span>
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1">
         {[h, m, s].map((unit, i) => (
           <React.Fragment key={i}>
-            <span className="bg-white text-red-600 font-extrabold text-sm sm:text-base rounded px-2 py-0.5 min-w-[2rem] text-center tabular-nums">
+            <span className="bg-white text-red-600 font-extrabold text-xs sm:text-sm rounded px-1.5 py-0.5 min-w-[1.6rem] text-center tabular-nums">
               {unit}
             </span>
-            {i < 2 && <span className="font-extrabold text-lg leading-none">:</span>}
+            {i < 2 && <span className="font-bold text-sm leading-none">:</span>}
           </React.Fragment>
         ))}
       </div>
