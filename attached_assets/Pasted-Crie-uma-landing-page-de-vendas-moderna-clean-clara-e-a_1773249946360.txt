@@ -1,0 +1,319 @@
+Crie uma landing page de vendas moderna, clean, clara e altamente persuasiva para um produto digital chamado Mega Kit Educacional Infantil.
+
+OBJETIVO DA PÁGINA
+Converter pais, professores e cuidadores para comprar um kit digital com mais de 2.000 atividades educativas para crianças.
+
+PÚBLICO-ALVO
+Pais de crianças entre 3 e 10 anos, professores, explicadores e educadores.
+
+ESTILO DE DESIGN
+Design minimalista, amigável e educativo.
+
+Características visuais:
+
+Fundo branco
+
+Layout limpo
+
+Muito espaçamento entre seções
+
+Cards com cantos arredondados
+
+Ícones educativos
+
+Tipografia moderna e fácil de ler
+
+Elementos visuais infantis suaves
+
+PALETA DE CORES
+Cor principal: azul #2F80ED
+Cor secundária: amarelo suave #F2C94C
+Cor de destaque para botões: verde #27AE60
+Fundo principal: branco #FFFFFF
+Cards com sombra leve.
+
+BOTÕES
+Botões grandes, verdes, com texto claro e chamativo.
+
+TEXTO DO BOTÃO PRINCIPAL:
+"QUERO O MEGA KIT AGORA"
+
+ESTRUTURA DA PÁGINA
+
+1️⃣ HERO (primeira seção)
+
+Título grande e chamativo:
+
+"Transforme o tempo de tela do seu filho em aprendizado divertido"
+
+Subtítulo:
+
+Mais de 2.000 atividades educativas para desenvolver:
+
+Alfabetização
+
+Matemática
+
+Raciocínio lógico
+
+Coordenação motora
+
+Concentração
+
+Texto curto:
+
+Atividades coloridas, educativas e prontas para usar.
+Ideal para crianças entre 3 e 10 anos.
+
+Botão CTA:
+
+QUERO O MEGA KIT AGORA
+
+Adicionar imagem ou mockup do kit educativo (apostilas, atividades, jogos educativos).
+
+2️⃣ SEÇÃO PROBLEMA
+
+Título:
+
+Seu filho passa muito tempo no celular ou na TV?
+
+Texto:
+
+Muitas crianças passam horas em frente às telas sem estímulos que realmente ajudem no desenvolvimento.
+
+Isso pode afetar:
+
+Concentração
+
+Criatividade
+
+Aprendizado
+
+Interesse pelos estudos
+
+Mas aprender pode ser divertido quando as atividades são feitas da forma certa.
+
+3️⃣ SEÇÃO SOLUÇÃO
+
+Título:
+
+Conheça o Mega Kit Educacional Infantil
+
+Texto:
+
+Um pacote completo com mais de 2.000 atividades educativas criadas para estimular o desenvolvimento da criança de forma divertida.
+
+Tudo pronto para usar no celular, tablet ou imprimir.
+
+4️⃣ O QUE TEM NO KIT
+
+Criar cards visuais com ícones:
+
+Card 1
+Alfabetização
+
+Card 2
+Matemática básica
+
+Card 3
+Jogos educativos
+
+Card 4
+Coordenação motora
+
+Card 5
+Desafios de lógica
+
+Card 6
+Atividades criativas
+
+Card 7
+Material pronto para imprimir
+
+5️⃣ SEÇÃO DE BÔNUS
+
+Criar 3 cards com destaque.
+
+Título:
+
+Bônus especiais incluídos
+
+Card bônus 1
+Guia de apoio para crianças com autismo
+
+Card bônus 2
+Guia de rotina positiva para crianças
+
+Card bônus 3
+Desafios semanais educativos
+
+6️⃣ DEPOIMENTOS
+
+Criar seção com 3 depoimentos de pais.
+
+Exemplo:
+
+⭐⭐⭐⭐⭐
+"Meu filho adorou as atividades e agora passa menos tempo no celular."
+Maria – mãe de 2 filhos
+
+⭐⭐⭐⭐⭐
+"Uso com meus alunos e eles aprendem brincando."
+Professor João
+
+⭐⭐⭐⭐⭐
+"Material muito útil para estimular a criatividade das crianças."
+Ana – mãe
+
+7️⃣ COMO VOCÊ RECEBE O MATERIAL
+
+Criar passos visuais:
+
+Faça o pagamento
+
+Receba acesso imediato
+
+Baixe no celular ou computador
+
+Use ou imprima quando quiser
+
+Texto adicional:
+
+Conteúdo 100% digital com acesso vitalício.
+
+8️⃣ SEÇÃO DE OFERTA
+
+Criar dois cards lado a lado.
+
+CARD 1 — PLANO BÁSICO
+
+Plano Básico
+
+✔ Acesso ao Mega Kit Educacional
+✔ +2.000 atividades educativas
+
+❌ Não inclui bônus exclusivos
+
+Preço:
+
+2.000Kz
+
+Botão:
+
+QUERO O KIT BÁSICO
+
+Card simples com borda leve.
+
+CARD 2 — PLANO PREMIUM (MAIS VENDIDO)
+
+Plano Premium
+MAIS ESCOLHIDO
+
+Inclui tudo do plano básico +
+
+✔ +2.000 atividades educativas
+✔ Jogos educativos
+✔ Material imprimível
+✔ Alfabetização e matemática
+✔ Coordenação motora e lógica
+✔ Acesso digital vitalício
+
+BÔNUS EXCLUSIVOS
+
+Guia de apoio para crianças com autismo
+Guia de rotina positiva para crianças
+Desafios semanais educativos
+
+Preço:
+
+5.000Kz
+
+Botão grande:
+
+QUERO O KIT COMPLETO
+
+Este card deve ser maior e ter destaque visual.
+
+9️⃣ POPUP DE UPSELL
+
+Quando o visitante clicar em "Quero o kit básico", mostrar um popup.
+
+Texto:
+
+Espere! Antes de continuar...
+
+Hoje você pode levar o Mega Kit Educacional com todos os bônus exclusivos por um preço especial.
+
+Por apenas:
+
+3.500Kz
+
+Você recebe:
+
++2.000 atividades educativas
+Guia de apoio para autismo
+Guia de rotina positiva
+Desafios semanais educativos
+
+Botões:
+
+SIM, QUERO O KIT COMPLETO POR 3.500KZ
+
+ou
+
+Continuar apenas com o plano básico
+
+🔟 GARANTIA
+
+Criar seção com ícone de escudo.
+
+Título:
+
+Garantia de 7 dias
+
+Texto:
+
+Se você não ficar satisfeito com o material, pode solicitar reembolso dentro de 7 dias.
+
+Sem complicações.
+
+1️⃣1️⃣ PERGUNTAS FREQUENTES
+
+Pergunta 1
+O material é físico?
+
+Resposta:
+Não. O material é 100% digital.
+
+Pergunta 2
+Como recebo o material?
+
+Resposta:
+Após o pagamento você recebe acesso imediato para baixar.
+
+Pergunta 3
+Posso imprimir as atividades?
+
+Resposta:
+Sim. Todas podem ser impressas.
+
+Pergunta 4
+Por quanto tempo tenho acesso?
+
+Resposta:
+Acesso vitalício.
+
+Pergunta 5
+Para qual idade é indicado?
+
+Resposta:
+Para crianças entre 3 e 10 anos.
+
+RODAPÉ
+
+Adicionar texto simples:
+
+Mega Kit Educacional Infantil
+Produto digital educativo.
+
+Botões de compra novamente no final da página.

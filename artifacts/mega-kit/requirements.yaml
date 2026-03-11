@@ -1,0 +1,13 @@
+packages:
+  "framer-motion": "For smooth scroll animations and entry effects"
+  "lucide-react": "For UI icons"
+
+images:
+  - path: "artifacts/mega-kit/public/images/hero-illustration.png"
+    description: "A colorful, friendly 3D illustration of a children's educational kit with books, puzzle pieces, alphabet blocks, and a tablet on a clean white background, vibrant colors, premium quality"
+    aspect_ratio: "4:3"
+
+notes:
+  - Landing page is frontend-only, so no backend API endpoints are assumed for data fetching.
+  - Using wouter for simple routing to the main landing page.
+  - Implemented shadcn UI primitives (Dialog, Accordion) based on existing workspace structure.
