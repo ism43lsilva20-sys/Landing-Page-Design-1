@@ -28,9 +28,9 @@ const BONUSES = [
 ];
 
 const TESTIMONIALS = [
-  { name: "Maria Santos", role: "Luanda", text: "Olha, meu filho curtiu mesmo essas atividades. Antes ficava só no celular o dia todo, agora já pede pra fazer os joguinhos do kit. Foi muito bom pra ele." },
-  { name: "João Manuel", role: "Benguela", text: "Uso com os miúdos lá na sala e eles gostam bastante. Aprendem brincando mesmo, sem aquela pressão de escola. O material é bem feito." },
-  { name: "Ana Paula Costa", role: "Huambo", text: "Aqui em casa foi uma surpresa boa. Já imprimi várias atividades e as crianças ficam ali concentradas, desenhando e resolvendo tudo." },
+  { name: "Maria Santos", role: "Luanda", text: "Olha, meu filho curtiu mesmo essas atividades. Antes ficava só no celular o dia todo, agora já pede pra fazer os joguinhos do kit. Foi muito bom pra ele.", avatar: "images/testimonial-maria.png" },
+  { name: "João Manuel", role: "Benguela", text: "Uso com os miúdos lá na sala e eles gostam bastante. Aprendem brincando mesmo, sem aquela pressão de escola. O material é bem feito.", avatar: null },
+  { name: "Ana Paula Costa", role: "Huambo", text: "Aqui em casa foi uma surpresa boa. Já imprimi várias atividades e as crianças ficam ali concentradas, desenhando e resolvendo tudo.", avatar: null },
 ];
 
 const FAQS = [
@@ -542,13 +542,28 @@ export default function LandingPage() {
           <h2 className="text-3xl md:text-4xl text-center mb-16 font-display">O que os pais estão dizendo</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {TESTIMONIALS.map((test, idx) => (
-              <div key={idx} className="bg-slate-50 p-8 rounded-3xl border border-border">
+              <div key={idx} className="bg-slate-50 p-8 rounded-3xl border border-border flex flex-col">
                 <div className="flex gap-1 mb-4">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />)}
                 </div>
-                <p className="italic text-slate-700 mb-6">"{test.text}"</p>
-                <div className="font-bold">{test.name}</div>
-                <div className="text-sm text-muted-foreground">{test.role}</div>
+                <p className="italic text-slate-700 mb-6 flex-1">"{test.text}"</p>
+                <div className="flex items-center gap-3 mt-auto">
+                  {test.avatar ? (
+                    <img
+                      src={`${import.meta.env.BASE_URL}${test.avatar}`}
+                      alt={test.name}
+                      className="w-12 h-12 rounded-full object-cover object-top border-2 border-primary/20 shadow-sm"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg shrink-0">
+                      {test.name.charAt(0)}
+                    </div>
+                  )}
+                  <div>
+                    <div className="font-bold text-slate-800">{test.name}</div>
+                    <div className="text-sm text-muted-foreground">{test.role}</div>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
