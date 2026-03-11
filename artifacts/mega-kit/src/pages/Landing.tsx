@@ -66,11 +66,11 @@ function Hero() {
               <Star className="w-4 h-4 mr-2 fill-current" />
               O Kit #1 para o desenvolvimento infantil
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl text-balance leading-tight mb-6">
-              Transforme o <span className="text-primary">tempo de tela</span> do seu filho em <span className="text-secondary">aprendizado divertido</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl text-balance leading-tight mb-4 font-extrabold">
+              <span className="text-primary">+2.000 atividades educativas</span> para estimular o <span className="text-[#27AE60]">aprendizado</span> do seu filho
             </h1>
-            <p className="text-lg text-muted-foreground mb-8 text-balance max-w-2xl mx-auto lg:mx-0">
-              Atividades coloridas, educativas e prontas para usar. Estimule a alfabetização, matemática e concentração. Ideal para crianças entre 3 e 10 anos.
+            <p className="text-xl sm:text-2xl font-semibold text-foreground mb-6 text-balance max-w-2xl mx-auto lg:mx-0">
+              Transforme o <span className="text-red-500">tempo de tela</span> do seu filho em <span className="text-amber-500">aprendizado divertido</span>
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
