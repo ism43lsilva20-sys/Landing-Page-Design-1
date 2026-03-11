@@ -28,9 +28,9 @@ const BONUSES = [
 ];
 
 const TESTIMONIALS = [
-  { name: "Maria", role: "Mãe de 2 filhos", text: "Meu filho adorou as atividades e agora passa menos tempo no celular. Foi um verdadeiro resgate da infância dele!" },
-  { name: "Prof. João", role: "Educador Infantil", text: "Uso com meus alunos na sala de aula e eles aprendem brincando. A qualidade do material é excepcional." },
-  { name: "Ana Paula", role: "Mãe", text: "Material muito útil para estimular a criatividade das crianças. Já imprimi dezenas de páginas e elas não cansam." },
+  { name: "Maria Santos", role: "Luanda", text: "Olha, meu filho curtiu mesmo essas atividades. Antes ficava só no celular o dia todo, agora já pede pra fazer os joguinhos do kit. Foi muito bom pra ele." },
+  { name: "João Manuel", role: "Benguela", text: "Uso com os miúdos lá na sala e eles gostam bastante. Aprendem brincando mesmo, sem aquela pressão de escola. O material é bem feito." },
+  { name: "Ana Paula Costa", role: "Huambo", text: "Aqui em casa foi uma surpresa boa. Já imprimi várias atividades e as crianças ficam ali concentradas, desenhando e resolvendo tudo." },
 ];
 
 const FAQS = [
