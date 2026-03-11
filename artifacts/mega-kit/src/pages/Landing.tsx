@@ -117,7 +117,7 @@ function Hero() {
             
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
               <CtaButton onClick={scrollToPricing} className="animate-pulse-soft w-full sm:w-auto">
-                QUERO O MEGA KIT AGORA
+                QUERO ACESSAR AGORA
               </CtaButton>
             </div>
 
@@ -527,8 +527,9 @@ export default function LandingPage() {
   };
 
   return (
+    <>
+    <ScarcityBanner />
     <div className="min-h-screen font-sans selection:bg-primary/20 selection:text-primary overflow-x-hidden">
-      <ScarcityBanner />
       <Hero />
       <Problem />
       <SolutionAndContents />
@@ -615,5 +616,6 @@ export default function LandingPage() {
         </DialogContent>
       </Dialog>
     </div>
+    </>
   );
 }
