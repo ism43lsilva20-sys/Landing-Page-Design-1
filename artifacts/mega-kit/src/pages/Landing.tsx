@@ -106,7 +106,7 @@ function Hero() {
           >
             <div className="inline-flex items-center px-4 py-2 rounded-full bg-secondary/20 text-yellow-700 font-bold mb-6 text-sm">
               <Star className="w-4 h-4 mr-2 fill-current" />
-              O Kit #1 para o desenvolvimento infantil
+              O kit educativo completo para acelerar o aprendizado do seu filho
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl text-balance leading-tight mb-4 font-extrabold">
               <span className="text-primary">+2.000 atividades educativas</span> para estimular o <span className="text-[#27AE60]">aprendizado</span> do seu filho
