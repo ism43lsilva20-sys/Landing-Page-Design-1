@@ -112,7 +112,7 @@ function Hero() {
               <span className="text-primary">+2.000 atividades educativas</span> para estimular o <span className="text-[#27AE60]">aprendizado</span> do seu filho
             </h1>
             <p className="text-xl sm:text-2xl font-semibold text-foreground mb-6 text-balance max-w-2xl mx-auto lg:mx-0">
-              Transforme o <span className="text-red-500">tempo de tela</span> do seu filho em <span className="text-amber-500">aprendizado divertido</span>
+              Transforme o tempo de tela do seu filho em aprendizado divertido
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
