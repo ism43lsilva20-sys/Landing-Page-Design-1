@@ -43,6 +43,48 @@ const FAQS = [
 
 // --- Sections ---
 
+function ScarcityBanner() {
+  const TWO_HOURS = 2 * 60 * 60;
+  const [seconds, setSeconds] = React.useState(() => {
+    const saved = sessionStorage.getItem("scarcity_timer");
+    if (saved) {
+      const { start, total } = JSON.parse(saved);
+      const elapsed = Math.floor((Date.now() - start) / 1000);
+      return Math.max(0, total - elapsed);
+    }
+    sessionStorage.setItem("scarcity_timer", JSON.stringify({ start: Date.now(), total: TWO_HOURS }));
+    return TWO_HOURS;
+  });
+
+  React.useEffect(() => {
+    if (seconds <= 0) return;
+    const id = setInterval(() => setSeconds(s => Math.max(0, s - 1)), 1000);
+    return () => clearInterval(id);
+  }, [seconds]);
+
+  const h = String(Math.floor(seconds / 3600)).padStart(2, "0");
+  const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+  const s = String(seconds % 60).padStart(2, "0");
+
+  return (
+    <div className="fixed top-0 left-0 right-0 z-50 bg-red-600 text-white text-center py-2.5 px-4 flex items-center justify-center gap-3 flex-wrap shadow-lg">
+      <span className="text-sm sm:text-base font-bold tracking-wide uppercase">
+        🔥 Esta oferta é válida somente hoje!
+      </span>
+      <div className="flex items-center gap-1.5">
+        {[h, m, s].map((unit, i) => (
+          <React.Fragment key={i}>
+            <span className="bg-white text-red-600 font-extrabold text-sm sm:text-base rounded px-2 py-0.5 min-w-[2rem] text-center tabular-nums">
+              {unit}
+            </span>
+            {i < 2 && <span className="font-extrabold text-lg leading-none">:</span>}
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Hero() {
   const scrollToPricing = () => {
     document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
@@ -486,6 +528,8 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen font-sans selection:bg-primary/20 selection:text-primary overflow-x-hidden">
+      <ScarcityBanner />
+      <div className="pt-11">
       <Hero />
       <Problem />
       <SolutionAndContents />
@@ -571,6 +615,7 @@ export default function LandingPage() {
           </div>
         </DialogContent>
       </Dialog>
+      </div>
     </div>
   );
 }
