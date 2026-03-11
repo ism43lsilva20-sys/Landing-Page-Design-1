@@ -91,57 +91,58 @@ function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/50 to-white pt-24 pb-20 lg:pt-32 lg:pb-28">
-      {/* Abstract Background Shapes */}
+    <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/50 to-white pt-12 pb-16 lg:pt-20 lg:pb-24">
       <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-[600px] h-[600px] bg-secondary/20 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/3 w-[500px] h-[500px] bg-primary/10 rounded-full blur-3xl" />
-      
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center lg:text-left"
-          >
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-secondary/20 text-yellow-700 font-bold mb-6 text-sm">
-              <Star className="w-4 h-4 mr-2 fill-current" />
-              O kit educativo completo para acelerar o aprendizado do seu filho
-            </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl text-balance leading-tight mb-4 font-extrabold">
-              <span className="text-primary">+2.000 atividades educativas</span> para estimular o <span className="text-[#27AE60]">aprendizado</span> do seu filho
-            </h1>
-            <p className="text-xl sm:text-2xl font-semibold text-foreground mb-6 text-balance max-w-2xl mx-auto lg:mx-0">
-              Transforme o tempo de tela do seu filho em aprendizado divertido
-            </p>
-            
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
-              <CtaButton onClick={scrollToPricing} className="animate-pulse-soft w-full sm:w-auto">
-                QUERO ACESSAR AGORA
-              </CtaButton>
-            </div>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-sm font-medium text-slate-600">
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-green-500" /> Acesso imediato</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-green-500" /> Compra segura</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-green-500" /> Vitalício</span>
-            </div>
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative mx-auto max-w-[500px] lg:max-w-full"
-          >
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-[3rem] transform rotate-3 scale-105" />
-            <img 
-              src={`${import.meta.env.BASE_URL}images/hero-illustration.png`}
-              alt="Mega Kit Educacional" 
-              className="relative z-10 w-full h-auto rounded-[2rem] shadow-2xl animate-float"
-            />
-          </motion.div>
-        </div>
+      <div className="container mx-auto px-4 relative z-10 max-w-4xl text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="inline-flex items-center px-4 py-2 rounded-full bg-secondary/20 text-yellow-700 font-bold mb-6 text-sm">
+            <Star className="w-4 h-4 mr-2 fill-current" />
+            O kit educativo completo para acelerar o aprendizado do seu filho
+          </div>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl text-balance leading-tight mb-4 font-extrabold">
+            <span className="text-primary">+2.000 atividades educativas</span> para estimular o <span className="text-[#27AE60]">aprendizado</span> do seu filho
+          </h1>
+          <p className="text-xl sm:text-2xl font-semibold text-foreground mb-8 text-balance max-w-2xl mx-auto">
+            Transforme o tempo de tela do seu filho em aprendizado divertido
+          </p>
+        </motion.div>
+
+        {/* Hero Image — after subheadline */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="mb-10"
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}images/hero-kit.png`}
+            alt="Mega Kit Educacional Infantil"
+            className="w-full h-auto mx-auto max-w-3xl drop-shadow-xl"
+          />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+            <CtaButton onClick={scrollToPricing} className="animate-pulse-soft w-full sm:w-auto">
+              QUERO ACESSAR AGORA
+            </CtaButton>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-medium text-slate-600">
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-green-500" /> Acesso imediato</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-green-500" /> Compra segura</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-green-500" /> Vitalício</span>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
