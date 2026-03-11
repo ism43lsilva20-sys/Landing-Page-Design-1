@@ -382,12 +382,12 @@ function Pricing({ onShowUpsell }: { onShowUpsell: () => void }) {
             viewport={{ once: true }}
             className="bg-white rounded-[2rem] p-8 border border-border shadow-sm flex flex-col h-full"
           >
-            <div className="mb-6">
+            <div className="mb-6 text-center">
               <h3 className="text-2xl font-bold text-slate-700 mb-2">Plano Básico</h3>
               <p className="text-muted-foreground">Apenas o essencial</p>
             </div>
             
-            <div className="mb-8">
+            <div className="mb-8 text-center">
               <div className="text-4xl font-black font-display text-slate-800">2.000<span className="text-xl">Kz</span></div>
             </div>
 
