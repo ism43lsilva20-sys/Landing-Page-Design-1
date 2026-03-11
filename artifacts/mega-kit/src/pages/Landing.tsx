@@ -29,7 +29,7 @@ const BONUSES = [
 
 const TESTIMONIALS = [
   { name: "Maria Santos", role: "Luanda", text: "Olha, meu filho curtiu mesmo essas atividades. Antes ficava só no celular o dia todo, agora já pede pra fazer os joguinhos do kit. Foi muito bom pra ele.", avatar: "images/testimonial-maria.png" },
-  { name: "João Manuel", role: "Benguela", text: "Uso com os miúdos lá na sala e eles gostam bastante. Aprendem brincando mesmo, sem aquela pressão de escola. O material é bem feito.", avatar: null },
+  { name: "João Manuel", role: "Benguela", text: "Uso com os miúdos lá na sala e eles gostam bastante. Aprendem brincando mesmo, sem aquela pressão de escola. O material é bem feito.", avatar: "images/testimonial-joao.png" },
   { name: "Ana Paula Costa", role: "Huambo", text: "Aqui em casa foi uma surpresa boa. Já imprimi várias atividades e as crianças ficam ali concentradas, desenhando e resolvendo tudo.", avatar: null },
 ];
 
