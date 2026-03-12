@@ -1,0 +1,141 @@
+Update the existing landing page structure.
+Do NOT change the visual design, styles, colors, fonts or components.
+Only reorganize the sections and replace the texts according to the structure below.
+
+The goal is to improve the conversion flow of the landing page.
+
+Follow this exact order of sections:
+
+SECTION 1 — HERO (keep layout)
+
+Headline
++2.000 atividades educativas para estimular o desenvolvimento do seu filho
+
+Subheadline
+Transforme o tempo de tela do seu filho em aprendizado divertido
+
+Primary button text:
+QUERO ACESSAR AGORA
+
+Below the button add 3 trust bullets:
+
+✔ Acesso imediato
+✔ Compra segura
+✔ Acesso vitalício
+SECTION 2 — O QUE VOCÊ VAI RECEBER
+Title: O QUE VOCÊ VAI RECEBER
+
+Cards (5 items):
+1
+Mais de 2.000 atividades educativas
+Material variado para estimular aprendizado, concentração e criatividade nas crianças.
+
+2
+Alfabetização e matemática
+Atividades simples e práticas para aprender letras, palavras, números e contas.
+
+3
+Exercícios de lógica e desenvolvimento
+Desafios educativos que estimulam raciocínio, atenção e pensamento.
+
+4
+Jogos e atividades criativas
+Desenhos, jogos e tarefas divertidas que fazem a criança aprender brincando.
+
+5
+Material pronto para usar ou imprimir
+Acesse no celular, tablet ou imprima facilmente para a criança usar em casa.
+
+SECTION 3 — PARA QUEM É ESTE MATERIAL
+Title:
+Este material é para você que…
+
+Cards:
+
+1
+Seu filho passa muito tempo no celular
+e tem dificuldade em se concentrar.
+
+2
+Você quer estimular o aprendizado
+mas não sabe que atividades usar.
+
+3
+Seu filho perde o interesse
+pelas tarefas escolares.
+
+4
+Quer atividades educativas
+sem perder horas procurando na internet.
+
+SECTION 4 — A SOLUÇÃO
+
+Text:
+O Mega Kit Educacional Infantil reúne atividades prontas para usar em casa ou na escola, ajudando as crianças a aprender de forma leve, divertida e longe do excesso de telas.
+
+SECTION 5 — BÔNUS
+
+Title:
+Bônus especiais incluídos no plano premium
+
+Cards:
+
+1
+Introdução ao Xadrez para Crianças
+Um guia simples para ensinar as crianças a jogar xadrez e desenvolver raciocínio, estratégia e concentração.
+
+2
+Guia de Ginástica e Movimento para Crianças
+Atividades físicas simples que ajudam a desenvolver coordenação motora, equilíbrio e disciplina.
+
+3
+Guia de Rotina Positiva para Crianças
+Métodos práticos para ajudar a organizar o dia das crianças com hábitos positivos.
+SECTION 6 — OFERTA
+
+Display two pricing cards.
+
+Card 1
+Plano Básico
+Preço: 2.000Kz
+
+Card 2
+Plano Premium (mais vendido)
+Preço: 5.000Kz
+Incluindo os bônus.
+
+SECTION 7 — DEPOIMENTOS
+
+Keep the current testimonials exactly as they are.
+
+SECTION 8 — GARANTIA
+
+Title:
+Garantia de 7 dias
+
+Text:
+Se você não gostar do material, pode pedir reembolso dentro de 7 dias.
+
+SECTION 9 — FAQ
+
+Questions:
+
+O material é físico ou digital?
+
+Como recebo?
+
+Posso imprimir?
+
+Para que idade é indicado?
+
+SECTION 10 — FINAL CTA
+
+Create a final section with a large button.
+
+Text:
+Pronto para começar?
+
+Button:
+QUERO ACESSAR O MEGA KIT
+
+The button should scroll or redirect to the pricing offer section.
