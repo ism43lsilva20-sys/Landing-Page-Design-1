@@ -399,7 +399,7 @@ function Pricing({ onShowUpsell }: { onShowUpsell: () => void }) {
             </div>
 
             <div className="mb-8 text-center">
-              <div className="text-4xl font-black font-display text-slate-800">2.000<span className="text-xl">Kz</span></div>
+              <div className="text-4xl font-black font-display text-primary">2.000<span className="text-xl">Kz</span></div>
             </div>
 
             <ul className="space-y-4 mb-8 flex-grow">
@@ -445,7 +445,7 @@ function Pricing({ onShowUpsell }: { onShowUpsell: () => void }) {
 
             <div className="mb-8 text-center">
               <div className="text-base font-semibold text-red-500 line-through mb-1">18.000Kz</div>
-              <div className="text-5xl font-black font-display text-slate-800">5.000<span className="text-2xl">Kz</span></div>
+              <div className="text-6xl font-black font-display text-[#27AE60]">5.000<span className="text-3xl">Kz</span></div>
               <p className="text-sm text-muted-foreground mt-1">Incluindo os bônus.</p>
             </div>
 
