@@ -487,7 +487,7 @@ function Testimonials() {
         <h2 className="text-3xl md:text-4xl text-center mb-16 font-display">O que os pais estão dizendo</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {TESTIMONIALS.map((test, idx) => (
-            <div key={idx} className="bg-slate-50 p-8 rounded-3xl border border-border flex flex-col">
+            <div key={idx} className="bg-slate-50 p-8 rounded-3xl border-2 border-blue-200 flex flex-col">
               <div className="flex gap-1 mb-4">
                 {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />)}
               </div>
