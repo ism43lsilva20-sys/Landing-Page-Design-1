@@ -158,10 +158,10 @@ function Hero() {
             <Star className="w-4 h-4 mr-2 fill-current" />
             O kit educativo completo para acelerar o aprendizado do seu filho
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl text-balance leading-tight mb-4 font-extrabold">
+          <h1 className="text-[1.6rem] sm:text-5xl lg:text-6xl text-balance leading-tight mb-4 font-extrabold">
             <span className="text-primary">+2.000 atividades educativas</span> para estimular o <span className="text-[#27AE60]">desenvolvimento</span> do seu filho
           </h1>
-          <p className="text-xl sm:text-2xl font-semibold text-foreground mb-8 text-balance max-w-2xl mx-auto">
+          <p className="text-base sm:text-2xl font-semibold text-foreground mb-8 text-balance max-w-2xl mx-auto">
             Transforme o tempo de tela do seu filho em aprendizado divertido
           </p>
         </motion.div>
