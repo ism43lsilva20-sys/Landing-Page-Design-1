@@ -636,10 +636,7 @@ export default function LandingPage() {
         <div className="container mx-auto px-4">
           <p className="mb-6 font-display text-2xl text-white font-bold tracking-wider">Mega Kit Educacional</p>
           <p className="mb-8 max-w-md mx-auto">Produto digital educativo. Transformando o aprendizado infantil de forma leve e divertida.</p>
-          <CtaButton size="default" onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })}>
-            GARANTIR MEU ACESSO AGORA
-          </CtaButton>
-          <p className="mt-12 text-sm text-slate-500">
+          <p className="mt-4 text-sm text-slate-500">
             &copy; {new Date().getFullYear()} Mega Kit Educacional. Todos os direitos reservados.
           </p>
         </div>
