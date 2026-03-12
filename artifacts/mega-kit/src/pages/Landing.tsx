@@ -444,7 +444,7 @@ function Pricing({ onShowUpsell }: { onShowUpsell: () => void }) {
             </div>
 
             <div className="mb-8 text-center">
-              <div className="text-base font-semibold text-red-500 line-through mb-1">18.000Kz</div>
+              <div className="text-base font-semibold text-slate-900 line-through mb-1">18.000Kz</div>
               <div className="text-6xl font-black font-display text-[#27AE60]">5.000<span className="text-3xl">Kz</span></div>
               <p className="text-sm text-muted-foreground mt-1">Incluindo os bônus.</p>
             </div>
