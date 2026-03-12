@@ -67,14 +67,17 @@ const BONUSES = [
   {
     title: "Introdução ao Xadrez para Crianças",
     desc: "Um guia simples para ensinar as crianças a jogar xadrez e desenvolver raciocínio, estratégia e concentração.",
+    image: "images/bonus-xadrez.png",
   },
   {
     title: "Guia de Ginástica e Movimento para Crianças",
     desc: "Atividades físicas simples que ajudam a desenvolver coordenação motora, equilíbrio e disciplina.",
+    image: null,
   },
   {
     title: "Guia de Rotina Positiva para Crianças",
     desc: "Métodos práticos para ajudar a organizar o dia das crianças com hábitos positivos.",
+    image: null,
   },
 ];
 
@@ -332,16 +335,29 @@ function Bonuses() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 * idx }}
-              className="bg-white p-8 rounded-[2rem] shadow-lg border border-yellow-100 relative overflow-hidden group"
+              className="bg-white rounded-[2rem] shadow-lg border border-yellow-100 relative overflow-hidden group flex flex-col"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-yellow-100 rounded-bl-full -z-10 transition-transform group-hover:scale-110" />
-              <div className="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mb-6 text-yellow-900 shadow-md">
-                <Star className="w-6 h-6 fill-current" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">{bonus.title}</h3>
-              <p className="text-muted-foreground">{bonus.desc}</p>
-              <div className="mt-6 pt-4 border-t border-border/50 text-sm font-bold text-green-600 uppercase tracking-wider">
-                Presente Exclusivo
+              {bonus.image && (
+                <div className="w-full overflow-hidden rounded-t-[2rem]">
+                  <img
+                    src={`${import.meta.env.BASE_URL}${bonus.image}`}
+                    alt={bonus.title}
+                    className="w-full h-44 object-cover"
+                  />
+                </div>
+              )}
+              <div className="p-8 flex flex-col flex-1">
+                {!bonus.image && (
+                  <div className="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mb-6 text-yellow-900 shadow-md">
+                    <Star className="w-6 h-6 fill-current" />
+                  </div>
+                )}
+                <h3 className="text-xl font-bold mb-3">{bonus.title}</h3>
+                <p className="text-muted-foreground">{bonus.desc}</p>
+                <div className="mt-6 pt-4 border-t border-border/50 text-sm font-bold text-green-600 uppercase tracking-wider">
+                  Presente Exclusivo
+                </div>
               </div>
             </motion.div>
           ))}
