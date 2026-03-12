@@ -72,7 +72,7 @@ const BONUSES = [
   {
     title: "Guia de Ginástica e Movimento para Crianças",
     desc: "Atividades físicas simples que ajudam a desenvolver coordenação motora, equilíbrio e disciplina.",
-    image: null,
+    image: "images/bonus-ginastica.png",
   },
   {
     title: "Guia de Rotina Positiva para Crianças",
