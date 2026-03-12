@@ -77,7 +77,7 @@ const BONUSES = [
   {
     title: "Guia de Rotina Positiva para Crianças",
     desc: "Métodos práticos para ajudar a organizar o dia das crianças com hábitos positivos.",
-    image: null,
+    image: "images/bonus-rotina.png",
   },
 ];
 
