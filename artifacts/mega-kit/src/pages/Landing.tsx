@@ -335,7 +335,7 @@ function Bonuses() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 * idx }}
-              className="bg-white rounded-[2rem] shadow-lg border border-yellow-100 relative overflow-hidden group flex flex-col"
+              className="bg-white rounded-[2rem] shadow-lg border-2 border-amber-300 relative overflow-hidden group flex flex-col"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-yellow-100 rounded-bl-full -z-10 transition-transform group-hover:scale-110" />
               {bonus.image && (
