@@ -580,7 +580,7 @@ function Author() {
               <img
                 src={`${import.meta.env.BASE_URL}images/author-juliana.png`}
                 alt="Juliana de Castro"
-                className="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover object-top shadow-md border-4 border-primary/10"
+                className="w-44 sm:w-52 rounded-2xl object-contain shadow-md border-4 border-primary/10"
               />
             </div>
             <div>
