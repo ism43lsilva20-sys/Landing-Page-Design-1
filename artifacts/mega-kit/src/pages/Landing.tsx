@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { 
   BookOpen, Calculator, Gamepad2, Pencil, Brain, Palette, Printer,
   CheckCircle2, Star, ShieldCheck, Download, Smartphone, HeartHandshake,
-  Clock, Baby, X, Zap, Search, Tv, Users
+  Clock, Baby, X, Zap, Search, Tv, Users, Lightbulb, GraduationCap, Globe
 } from "lucide-react";
 import { CtaButton } from "@/components/CtaButton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
@@ -42,22 +42,30 @@ const KIT_CONTENTS = [
 
 const FOR_WHO = [
   {
-    icon: Tv,
+    icon: Smartphone,
+    color: "text-rose-500",
+    bg: "bg-rose-100",
     title: "Seu filho passa muito tempo no celular",
     desc: "e tem dificuldade em se concentrar.",
   },
   {
-    icon: Search,
+    icon: Lightbulb,
+    color: "text-amber-500",
+    bg: "bg-amber-100",
     title: "Você quer estimular o aprendizado",
     desc: "mas não sabe que atividades usar.",
   },
   {
-    icon: BookOpen,
+    icon: GraduationCap,
+    color: "text-blue-500",
+    bg: "bg-blue-100",
     title: "Seu filho perde o interesse",
     desc: "pelas tarefas escolares.",
   },
   {
-    icon: Clock,
+    icon: Globe,
+    color: "text-green-500",
+    bg: "bg-green-100",
     title: "Quer atividades educativas",
     desc: "sem perder horas procurando na internet.",
   },
@@ -253,7 +261,7 @@ function ForWho() {
           </motion.h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
           {FOR_WHO.map((item, idx) => (
             <motion.div
               key={idx}
@@ -261,13 +269,13 @@ function ForWho() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 * idx }}
-              className="bg-white p-6 rounded-3xl shadow-sm border border-border/50 flex flex-col items-center text-center"
+              className="group bg-white p-8 rounded-3xl border-2 border-blue-100 hover:border-primary/30 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center"
             >
-              <div className="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mb-4">
-                <item.icon className="w-7 h-7 text-red-500" />
+              <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center mb-5 shadow-sm transition-transform group-hover:scale-110", item.bg, item.color)}>
+                <item.icon className="w-7 h-7" />
               </div>
-              <h3 className="font-bold text-lg mb-1">{item.title}</h3>
-              <p className="text-muted-foreground text-sm">{item.desc}</p>
+              <h3 className="font-extrabold text-lg text-slate-800 mb-2">{item.title}</h3>
+              <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
             </motion.div>
           ))}
         </div>

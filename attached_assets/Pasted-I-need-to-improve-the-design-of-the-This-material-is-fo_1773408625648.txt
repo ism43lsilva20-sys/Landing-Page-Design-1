@@ -1,0 +1,37 @@
+I need to improve the design of the 'This material is for you who...' section on my landing page. The code is on Replit here: https://replit.com/@ism43lsilva20/Landing-Page-Design
+
+The content for this section consists of FOUR items. Please ensure ALL FOUR are included and styled identically:
+
+'Your child spends a lot of time on their cell phone and has difficulty concentrating.'
+
+'You want to stimulate learning but don't know which activities to use.'
+
+'Your child loses interest in school tasks.'
+
+(Please look at the image to confirm the exact text of the fourth item. It appears to be about organization or another common pain point. Crucially, apply the same styling to this fourth item as well. )
+
+Objective: Make this section visually cohesive with the rest of the page, more attractive, and user-friendly. All four items must be treated equally in the design.
+
+Specific Style Instructions:
+
+Cards with Borders: For each of the 4 text items, create a distinct visual card. Each card must have a clear, defined border (like a light gray solid line or a subtle shadow). This will unify the design with the 'What You'll Get' section we worked on before.
+
+New Icons (Crucial Point): I am not happy with the current icons. Please replace them with more modern, friendly, and visually appealing icons. The new icons should be centered above the text for each of the 4 cards.
+
+Please choose 4 distinct icons that visually represent the pain point described in each text.
+
+For example: for the first item (child on phone/difficulty concentrating), an icon representing 'distraction' or 'screen time' would be good.
+
+Please use a consistent icon library (like Font Awesome) and ensure the line weight and style of the 4 icons are similar.
+
+Layout and Spacing:
+
+The four cards should be displayed in a grid. On larger screens, this could be 2 cards per row, or 4 in a row if there is enough space. Please choose the layout that looks best and maintains readability.
+
+On mobile, they should stack vertically (1 per row).
+
+Ensure consistent spacing (gap/margin) between all the cards.
+
+All text and icons inside the cards must be centrally aligned.
+
+Text Style: Keep the text style consistent with the headline ('This material is for you who...'). Ensure good readability for all four text blocks."
