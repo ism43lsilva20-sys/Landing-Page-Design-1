@@ -12,6 +12,10 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/
 
 // --- Data ---
 
+const BASIC_PLAN_URL = "https://pay.kursinha.com/c/69b2eabe405a27cec0c365a0";
+const PREMIUM_PLAN_URL = "https://pay.kursinha.com/c/69b2f0e6405a27cec0c365ca";
+const POPUP_DISCOUNT_URL = "https://pay.kursinha.com/c/69b2f17c405a27cec0c365d1";
+
 const KIT_CONTENTS = [
   {
     title: "Mais de 2.000 atividades educativas",
@@ -104,6 +108,22 @@ const FAQS = [
 
 // --- Sections ---
 
+function TopNotificationBar() {
+  const today = new Date();
+  const day = String(today.getDate()).padStart(2, "0");
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const year = today.getFullYear();
+  const dateStr = `${day}/${month}/${year}`;
+
+  return (
+    <div className="w-full bg-amber-500 text-white text-center py-2 px-4 flex items-center justify-center shadow-md">
+      <span className="text-xs sm:text-sm font-bold tracking-wide">
+        ⚠️ Oferta válida apenas hoje – {dateStr}
+      </span>
+    </div>
+  );
+}
+
 function ScarcityBanner() {
   const TWO_HOURS = 2 * 60 * 60;
   const [seconds, setSeconds] = React.useState(() => {
@@ -146,6 +166,48 @@ function ScarcityBanner() {
   );
 }
 
+function PricingCountdown() {
+  const TWO_HOURS = 2 * 60 * 60;
+  const [seconds, setSeconds] = React.useState(() => {
+    const saved = sessionStorage.getItem("scarcity_timer");
+    if (saved) {
+      const { start, total } = JSON.parse(saved);
+      const elapsed = Math.floor((Date.now() - start) / 1000);
+      return Math.max(0, total - elapsed);
+    }
+    return TWO_HOURS;
+  });
+
+  React.useEffect(() => {
+    if (seconds <= 0) return;
+    const id = setInterval(() => setSeconds(s => Math.max(0, s - 1)), 1000);
+    return () => clearInterval(id);
+  }, [seconds]);
+
+  const h = String(Math.floor(seconds / 3600)).padStart(2, "0");
+  const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+  const s = String(seconds % 60).padStart(2, "0");
+
+  return (
+    <div className="flex flex-col items-center gap-3 mb-10">
+      <p className="text-sm font-semibold text-red-600 uppercase tracking-widest">⏳ Oferta expira em:</p>
+      <div className="flex items-center gap-2">
+        {[{ label: "Horas", val: h }, { label: "Min", val: m }, { label: "Seg", val: s }].map((item, i) => (
+          <React.Fragment key={i}>
+            <div className="flex flex-col items-center">
+              <span className="bg-red-600 text-white font-black text-2xl sm:text-3xl rounded-xl px-4 py-2 min-w-[3rem] text-center tabular-nums shadow-lg">
+                {item.val}
+              </span>
+              <span className="text-xs text-slate-500 font-semibold mt-1">{item.label}</span>
+            </div>
+            {i < 2 && <span className="font-black text-2xl text-red-600 mb-5">:</span>}
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Hero() {
   const scrollToPricing = () => {
     document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
@@ -164,13 +226,13 @@ function Hero() {
         >
           <div className="inline-flex items-center px-4 py-2 rounded-full bg-secondary/20 text-yellow-700 font-bold mb-6 text-sm">
             <Star className="w-4 h-4 mr-2 fill-current" />
-            O kit educativo completo para acelerar o aprendizado do seu filho
+            Acesso imediato
           </div>
           <h1 className="text-[1.6rem] sm:text-5xl lg:text-6xl text-balance leading-tight mb-4 font-extrabold">
             <span className="text-primary">+2.000 atividades educativas</span> para estimular o <span className="text-[#27AE60]">desenvolvimento</span> do seu filho
           </h1>
           <p className="text-base sm:text-2xl font-semibold text-foreground mb-8 text-balance max-w-2xl mx-auto">
-            Transforme o tempo de tela do seu filho em aprendizado divertido
+            Transforme o tempo de tela do seu filho em aprendizado <span className="text-primary">divertido</span>
           </p>
         </motion.div>
 
@@ -312,7 +374,7 @@ function Solution() {
             transition={{ delay: 0.1 }}
             className="text-lg text-muted-foreground leading-relaxed"
           >
-            O Mega Kit Educacional Infantil reúne atividades prontas para usar em casa ou na escola, ajudando as crianças a aprender de forma leve, divertida e longe do excesso de telas.
+            O Mega Kit Educacional Infantil reúne <strong>atividades prontas</strong> para usar em casa ou na escola, ajudando as crianças a aprender de forma leve, divertida e longe do excesso de telas.
           </motion.p>
         </div>
       </div>
@@ -324,14 +386,15 @@ function Bonuses() {
   return (
     <section className="py-20 md:py-32 bg-secondary/10 relative overflow-hidden">
       <div className="container mx-auto px-4">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl mb-4"
+            className="text-2xl md:text-3xl font-bold mb-4 uppercase leading-snug"
           >
-            Bônus <span className="text-secondary">Especiais</span> incluídos no plano premium
+            GARANTA O PLANO <span className="text-secondary">PREMIUM</span> E RECEBA TAMBÉM ESTES{" "}
+            <span className="text-primary">3 BÔNUS EXCLUSIVOS</span>
           </motion.h2>
         </div>
 
@@ -377,20 +440,22 @@ function Bonuses() {
 
 function Pricing({ onShowUpsell }: { onShowUpsell: () => void }) {
   const handlePurchasePremium = () => {
-    alert("Redirecionando para o checkout do Plano Premium...");
+    window.open(PREMIUM_PLAN_URL, "_blank");
   };
 
   return (
     <section id="pricing" className="py-20 md:py-32 bg-slate-50 relative scroll-mt-20">
       <div className="container mx-auto px-4">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl mb-4 font-display">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <h2 className="text-3xl md:text-5xl mb-4 font-display font-bold">
             Escolha o seu plano
           </h2>
           <p className="text-lg text-muted-foreground">
             Acesso vitalício sem mensalidades. Pague apenas uma vez.
           </p>
         </div>
+
+        <PricingCountdown />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto items-center">
 
@@ -492,7 +557,7 @@ function Testimonials() {
   return (
     <section className="py-20 bg-white">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl text-center mb-16 font-display">O que os pais estão dizendo</h2>
+        <h2 className="text-3xl md:text-4xl text-center mb-16 font-display font-bold">O que os nossos clientes dizem</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {TESTIMONIALS.map((test, idx) => (
             <div key={idx} className="bg-slate-50 p-8 rounded-3xl border-2 border-blue-400 flex flex-col">
@@ -525,19 +590,63 @@ function Testimonials() {
   );
 }
 
+function Author() {
+  return (
+    <section className="py-20 md:py-28 bg-slate-50">
+      <div className="container mx-auto px-4">
+        <div className="max-w-3xl mx-auto text-center">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-3xl md:text-4xl font-bold mb-8"
+          >
+            Sobre a <span className="text-primary">autora</span>
+          </motion.h2>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="bg-white rounded-3xl p-8 border-2 border-blue-100 shadow-sm"
+          >
+            <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <GraduationCap className="w-10 h-10 text-primary" />
+            </div>
+            <h3 className="text-xl font-bold text-slate-800 mb-4">Juliana de Castro</h3>
+            <p className="text-slate-600 leading-relaxed text-base">
+              Sou Juliana de Castro, pedagoga brasileira, tenho vasta experiência em educação infantil. Minha atuação no Brasil e em Angola me inspirou a criar um método adaptado às realidades dos dois países, capaz de impactar mais de <strong className="text-primary">10.000 crianças</strong> e orientar <strong className="text-[#27AE60]">3.500 famílias</strong>, unindo culturas para uma educação infantil mais humana e eficaz.
+            </p>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Guarantee() {
+  const scrollToPricing = () => {
+    document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section className="py-16 bg-primary text-white">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8 text-center md:text-left">
+        <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-6">
           <div className="w-24 h-24 bg-white/10 rounded-full flex items-center justify-center shrink-0">
             <ShieldCheck className="w-12 h-12 text-secondary" />
           </div>
           <div>
             <h2 className="text-3xl font-display font-bold mb-3 text-secondary">Garantia de 7 dias</h2>
-            <p className="text-white/90 text-lg">
-              Se você não gostar do material, pode pedir reembolso dentro de 7 dias.
+            <p className="text-white/90 text-lg mb-6">
+              Se você não ficar satisfeito com o material, pode solicitar reembolso dentro de <strong>7 dias</strong>.
             </p>
+            <button
+              onClick={scrollToPricing}
+              className="bg-secondary text-yellow-900 font-black text-base px-8 py-4 rounded-full shadow-lg hover:brightness-110 transition-all duration-200 uppercase tracking-wide"
+            >
+              QUERO ACESSAR O MEGA KIT
+            </button>
           </div>
         </div>
       </div>
@@ -550,7 +659,7 @@ function FAQ() {
     <section className="py-20 md:py-32 bg-white">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl text-center mb-12 font-display">Perguntas Frequentes</h2>
+          <h2 className="text-3xl md:text-4xl text-center mb-12 font-display font-bold">Perguntas Frequentes</h2>
 
           <Accordion type="single" collapsible className="w-full">
             {FAQS.map((faq, i) => (
@@ -570,37 +679,6 @@ function FAQ() {
   );
 }
 
-function FinalCTA() {
-  const scrollToPricing = () => {
-    document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  return (
-    <section className="py-20 md:py-32 bg-gradient-to-b from-blue-50 to-white">
-      <div className="container mx-auto px-4 text-center max-w-2xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-bold mb-8"
-        >
-          Pronto para começar?
-        </motion.h2>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-        >
-          <CtaButton onClick={scrollToPricing} className="animate-pulse-soft text-lg px-10 py-5">
-            QUERO ACESSAR O MEGA KIT
-          </CtaButton>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
 // --- Main Page Component ---
 
 export default function LandingPage() {
@@ -608,16 +686,17 @@ export default function LandingPage() {
 
   const handleAcceptUpsell = () => {
     setShowUpsell(false);
-    alert("Redirecionando para checkout do Kit Completo com Desconto (3.500Kz)...");
+    window.open(POPUP_DISCOUNT_URL, "_blank");
   };
 
   const handleDeclineUpsell = () => {
     setShowUpsell(false);
-    alert("Redirecionando para checkout do Plano Básico (2.000Kz)...");
+    window.open(BASIC_PLAN_URL, "_blank");
   };
 
   return (
     <>
+    <TopNotificationBar />
     <ScarcityBanner />
     <div className="min-h-screen font-sans selection:bg-primary/20 selection:text-primary overflow-x-hidden">
       {/* 1 - Hero */}
@@ -634,61 +713,36 @@ export default function LandingPage() {
       <Pricing onShowUpsell={() => setShowUpsell(true)} />
       {/* 7 - Depoimentos */}
       <Testimonials />
-      {/* 8 - Garantia */}
+      {/* 8 - Sobre a autora */}
+      <Author />
+      {/* 9 - Garantia */}
       <Guarantee />
-      {/* 9 - FAQ */}
+      {/* 10 - FAQ */}
       <FAQ />
-      {/* 10 - CTA Final */}
-      <FinalCTA />
-
-      <footer className="bg-slate-900 text-slate-400 py-12 text-center border-t border-slate-800">
-        <div className="container mx-auto px-4">
-          <p className="mb-6 font-display text-2xl text-white font-bold tracking-wider">Mega Kit Educacional</p>
-          <p className="mb-8 max-w-md mx-auto">Produto digital educativo. Transformando o aprendizado infantil de forma leve e divertida.</p>
-          <p className="mt-4 text-sm text-slate-500">
-            &copy; {new Date().getFullYear()} Mega Kit Educacional. Todos os direitos reservados.
-          </p>
-        </div>
-      </footer>
 
       {/* Upsell Dialog */}
       <Dialog open={showUpsell} onOpenChange={setShowUpsell}>
-        <DialogContent className="sm:max-w-md md:max-w-lg rounded-[2rem] p-0 overflow-hidden border-0 bg-white shadow-2xl">
-          <div className="bg-yellow-400 p-6 text-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-32 h-32 bg-white/20 rounded-full blur-xl" />
-            <DialogTitle className="text-2xl md:text-3xl font-display font-black text-yellow-900 mb-2">
-              Espere! Antes de continuar...
+        <DialogContent className="sm:max-w-sm rounded-2xl p-0 overflow-hidden border-0 bg-white shadow-2xl">
+          <div className="bg-yellow-400 px-6 pt-6 pb-4 text-center">
+            <DialogTitle className="text-xl font-black text-yellow-900 mb-1">
+              Espere!
             </DialogTitle>
-            <DialogDescription className="text-yellow-900/80 font-medium text-base">
-              Temos uma oferta única que não será mostrada novamente.
-            </DialogDescription>
           </div>
 
-          <div className="p-6 md:p-8">
-            <p className="text-slate-700 text-lg mb-6 text-center font-medium text-balance">
-              Hoje você pode levar o Mega Kit Educacional com <strong className="text-primary">TODOS os bônus exclusivos</strong> por um preço muito especial.
+          <div className="px-6 py-6">
+            <p className="text-slate-700 text-base mb-6 text-center font-medium leading-relaxed">
+              Que tal levar o kit completo com todos os bônus por um preço especial? Hoje é só <strong className="text-primary">3.500 Kz</strong>.
             </p>
 
-            <div className="bg-slate-50 rounded-2xl p-6 border border-border mb-8">
-              <div className="flex justify-between items-center border-b border-border pb-4 mb-4">
-                <span className="font-bold text-slate-700">Preço Normal (Premium)</span>
-                <span className="text-muted-foreground line-through decoration-red-500">5.000Kz</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="font-bold text-primary text-xl">Sua Oferta Agora</span>
-                <span className="font-black text-3xl font-display text-primary">3.500Kz</span>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <CtaButton onClick={handleAcceptUpsell} className="w-full text-lg shadow-xl" showIcon={false}>
-                SIM, QUERO O KIT COMPLETO POR 3.500KZ
+            <div className="space-y-3">
+              <CtaButton onClick={handleAcceptUpsell} className="w-full text-sm shadow-xl" showIcon={false}>
+                SIM QUERO O KIT COMPLETO POR 3.000Kz
               </CtaButton>
               <button
                 onClick={handleDeclineUpsell}
                 className="w-full py-3 text-muted-foreground hover:text-slate-800 text-sm font-medium underline transition-colors"
               >
-                Não, obrigado. Continuar apenas com o plano básico.
+                Não, quero continuar com o plano básico
               </button>
             </div>
           </div>

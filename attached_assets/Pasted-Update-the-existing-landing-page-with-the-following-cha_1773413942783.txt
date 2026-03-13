@@ -1,0 +1,146 @@
+Update the existing landing page with the following changes.
+Do NOT redesign the entire page.
+Only apply the modifications listed below.
+
+1️⃣ TOP BAR (NEW)
+
+Add a top notification bar across the page.
+
+Text:
+⚠️ Oferta válida apenas hoje – [current date]
+
+The date must update automatically with the current day.
+
+Style:
+
+Full width bar
+
+Strong contrasting color
+
+Center aligned text
+
+Small but visible
+
+2️⃣ HERO SECTION TEXT CHANGE
+
+Replace the sentence:
+
+"O kit educativo completo para acelerar o aprendizado do seu filho"
+
+With:
+
+"Acesso imediato"
+
+3️⃣ TYPOGRAPHY UPDATE
+
+Change the fonts across the entire page.
+
+Use Google Font:
+
+Primary Font:
+Poppins
+
+Rules:
+
+Titles / Headlines:
+Poppins Bold
+
+Body Text:
+Poppins Regular
+
+Important words:
+Highlight key words in color (keep the current highlighted words and add highlight to other important terms).
+
+Do NOT change spacing or layout.
+
+4️⃣ BONUS SECTION TITLE
+
+Replace the bonus section title with:
+
+"GARANTA O PLANO PREMIUM E RECEBA TAMBÉM ESTES 3 BÔNUS EXCLUSIVOS"
+
+Adjust the font size so it fits the layout without looking too dense.
+
+5️⃣ OFFER SECTION
+
+After the bonus section, display the pricing cards.
+
+Add a visible countdown timer above the cards.
+
+Text above timer:
+
+"Escolha o seu plano"
+
+Timer should look visually engaging and urgent.
+
+6️⃣ POPUP SIMPLIFICATION
+
+When clicking the Basic Plan button, simplify the popup.
+
+Remove extra text.
+
+Use exactly this message:
+
+"Espere! Que tal levar o kit completo com todos os bônus por um preço especial? Hoje é só 3.500 Kz."
+
+Buttons:
+
+Confirm Button:
+"SIM QUERO O KIT COMPLETO POR 3.000Kz"
+
+Reject Button:
+"Não, quero continuar com o plano básico"
+
+Popup must be smaller, cleaner and easy to read.
+
+7️⃣ TESTIMONIALS SECTION TITLE
+
+Replace:
+
+"O que os pais estão dizendo"
+
+With:
+
+"O que os nossos clientes dizem"
+
+8️⃣ AUTHOR SECTION (NEW)
+
+Add a section after testimonials.
+
+Title:
+Sobre a autora
+
+Text:
+
+"Sou Juliana de Castro, pedagoga brasileira, tenho vasta experiência em educação infantil. Minha atuação no Brasil e em Angola me inspirou a criar um método adaptado às realidades dos dois países, capaz de impactar mais de 10.000 crianças e orientar 3.500 famílias, unindo culturas para uma educação infantil mais humana e eficaz."
+
+9️⃣ FAQ SECTION
+
+Keep the existing FAQ section.
+
+🔟 GUARANTEE SECTION
+
+Add or keep the guarantee section:
+
+Title:
+Garantia de 7 dias
+
+Text:
+Se você não ficar satisfeito com o material, pode solicitar reembolso dentro de 7 dias.
+
+Below the text place a simple CTA button.
+
+CTA Button Text:
+"QUERO ACESSAR O MEGA KIT"
+
+1️⃣1️⃣ REMOVE FOOTER
+
+Remove the entire footer section from the landing page.
+
+Important instructions:
+
+Do NOT modify the design structure.
+Do NOT change colors unless needed for highlighted text.
+Do NOT add extra sections.
+
+Only apply the adjustments described above.
