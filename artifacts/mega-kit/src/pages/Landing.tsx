@@ -574,15 +574,21 @@ function Author() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="bg-white rounded-3xl p-8 border-2 border-blue-100 shadow-sm"
+            className="bg-white rounded-3xl p-8 border-2 border-blue-100 shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-8 text-left"
           >
-            <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <GraduationCap className="w-10 h-10 text-primary" />
+            <div className="shrink-0">
+              <img
+                src={`${import.meta.env.BASE_URL}images/author-juliana.png`}
+                alt="Juliana de Castro"
+                className="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover object-top shadow-md border-4 border-primary/10"
+              />
             </div>
-            <h3 className="text-xl font-bold text-slate-800 mb-4">Juliana de Castro</h3>
-            <p className="text-slate-600 leading-relaxed text-base">
-              Sou Juliana de Castro, pedagoga brasileira, tenho vasta experiência em educação infantil. Minha atuação no Brasil e em Angola me inspirou a criar um método adaptado às realidades dos dois países, capaz de impactar mais de <strong className="text-primary">10.000 crianças</strong> e orientar <strong className="text-[#27AE60]">3.500 famílias</strong>, unindo culturas para uma educação infantil mais humana e eficaz.
-            </p>
+            <div>
+              <h3 className="text-xl font-bold text-slate-800 mb-3">Juliana de Castro</h3>
+              <p className="text-slate-600 leading-relaxed text-base">
+                Sou Juliana de Castro, pedagoga brasileira, tenho vasta experiência em educação infantil. Minha atuação no Brasil e em Angola me inspirou a criar um método adaptado às realidades dos dois países, capaz de impactar mais de <strong className="text-primary">10.000 crianças</strong> e orientar <strong className="text-[#27AE60]">3.500 famílias</strong>, unindo culturas para uma educação infantil mais humana e eficaz.
+              </p>
+            </div>
           </motion.div>
         </div>
       </div>
