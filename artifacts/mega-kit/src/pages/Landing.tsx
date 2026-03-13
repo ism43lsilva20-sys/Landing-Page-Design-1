@@ -108,7 +108,7 @@ const FAQS = [
 
 // --- Sections ---
 
-function TopNotificationBar() {
+function ScarcityBanner() {
   const today = new Date();
   const day = String(today.getDate()).padStart(2, "0");
   const month = String(today.getMonth() + 1).padStart(2, "0");
@@ -116,66 +116,25 @@ function TopNotificationBar() {
   const dateStr = `${day}/${month}/${year}`;
 
   return (
-    <div className="w-full bg-amber-500 text-white text-center py-2 px-4 flex items-center justify-center shadow-md">
-      <span className="text-xs sm:text-sm font-bold tracking-wide">
+    <div className="w-full bg-red-600 text-white text-center py-2 px-4 flex items-center justify-center gap-2 shadow-md">
+      <span className="text-xs sm:text-sm font-bold tracking-wide whitespace-nowrap">
         ⚠️ Oferta válida apenas hoje – {dateStr}
       </span>
     </div>
   );
 }
 
-function ScarcityBanner() {
-  const TWO_HOURS = 2 * 60 * 60;
-  const [seconds, setSeconds] = React.useState(() => {
-    const saved = sessionStorage.getItem("scarcity_timer");
-    if (saved) {
-      const { start, total } = JSON.parse(saved);
-      const elapsed = Math.floor((Date.now() - start) / 1000);
-      return Math.max(0, total - elapsed);
-    }
-    sessionStorage.setItem("scarcity_timer", JSON.stringify({ start: Date.now(), total: TWO_HOURS }));
-    return TWO_HOURS;
-  });
-
-  React.useEffect(() => {
-    if (seconds <= 0) return;
-    const id = setInterval(() => setSeconds(s => Math.max(0, s - 1)), 1000);
-    return () => clearInterval(id);
-  }, [seconds]);
-
-  const h = String(Math.floor(seconds / 3600)).padStart(2, "0");
-  const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
-  const s = String(seconds % 60).padStart(2, "0");
-
-  return (
-    <div className="w-full bg-red-600 text-white text-center py-1.5 px-4 flex items-center justify-center gap-2 shadow-md">
-      <span className="text-xs sm:text-sm font-bold tracking-wide uppercase whitespace-nowrap">
-        Esta oferta é válida somente hoje!
-      </span>
-      <div className="flex items-center gap-1">
-        {[h, m, s].map((unit, i) => (
-          <React.Fragment key={i}>
-            <span className="bg-white text-red-600 font-extrabold text-xs sm:text-sm rounded px-1.5 py-0.5 min-w-[1.6rem] text-center tabular-nums">
-              {unit}
-            </span>
-            {i < 2 && <span className="font-bold text-sm leading-none">:</span>}
-          </React.Fragment>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function PricingCountdown() {
-  const TWO_HOURS = 2 * 60 * 60;
+  const TWENTY_MINUTES = 20 * 60;
   const [seconds, setSeconds] = React.useState(() => {
-    const saved = sessionStorage.getItem("scarcity_timer");
+    const saved = sessionStorage.getItem("pricing_timer");
     if (saved) {
       const { start, total } = JSON.parse(saved);
       const elapsed = Math.floor((Date.now() - start) / 1000);
       return Math.max(0, total - elapsed);
     }
-    return TWO_HOURS;
+    sessionStorage.setItem("pricing_timer", JSON.stringify({ start: Date.now(), total: TWENTY_MINUTES }));
+    return TWENTY_MINUTES;
   });
 
   React.useEffect(() => {
@@ -189,20 +148,24 @@ function PricingCountdown() {
   const s = String(seconds % 60).padStart(2, "0");
 
   return (
-    <div className="flex flex-col items-center gap-3 mb-10">
-      <p className="text-sm font-semibold text-red-600 uppercase tracking-widest">⏳ Oferta expira em:</p>
-      <div className="flex items-center gap-2">
-        {[{ label: "Horas", val: h }, { label: "Min", val: m }, { label: "Seg", val: s }].map((item, i) => (
-          <React.Fragment key={i}>
-            <div className="flex flex-col items-center">
-              <span className="bg-red-600 text-white font-black text-2xl sm:text-3xl rounded-xl px-4 py-2 min-w-[3rem] text-center tabular-nums shadow-lg">
-                {item.val}
-              </span>
-              <span className="text-xs text-slate-500 font-semibold mt-1">{item.label}</span>
-            </div>
-            {i < 2 && <span className="font-black text-2xl text-red-600 mb-5">:</span>}
-          </React.Fragment>
-        ))}
+    <div className="flex justify-center mb-10">
+      <div className="inline-flex flex-col items-center gap-4 bg-white border border-primary/20 rounded-2xl px-10 py-6 shadow-sm">
+        <p className="text-sm font-semibold text-red-600 uppercase tracking-widest flex items-center gap-1.5">
+          <span>⏳</span> Oferta expira em:
+        </p>
+        <div className="flex items-center gap-3">
+          {[{ label: "Horas", val: h }, { label: "Min", val: m }, { label: "Seg", val: s }].map((item, i) => (
+            <React.Fragment key={i}>
+              <div className="flex flex-col items-center">
+                <span className="bg-primary text-white font-black text-2xl sm:text-3xl rounded-xl px-4 py-2 min-w-[3.2rem] text-center tabular-nums shadow-md">
+                  {item.val}
+                </span>
+                <span className="text-xs text-slate-500 font-semibold mt-1.5 uppercase tracking-wide">{item.label}</span>
+              </div>
+              {i < 2 && <span className="font-black text-2xl text-primary/50 mb-6">:</span>}
+            </React.Fragment>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -228,10 +191,13 @@ function Hero() {
             <Star className="w-4 h-4 mr-2 fill-current" />
             Acesso imediato
           </div>
-          <h1 className="text-[1.6rem] sm:text-5xl lg:text-6xl text-balance leading-tight mb-4 font-extrabold">
-            <span className="text-primary">+2.000 atividades educativas</span> para estimular o <span className="text-[#27AE60]">desenvolvimento</span> do seu filho
+          <h1 className="text-[1.35rem] sm:text-4xl lg:text-5xl leading-snug mb-4 font-extrabold">
+            <span className="text-primary">+2.000 atividades educativas</span><br />
+            para estimular o{" "}
+            <span className="text-[#27AE60]">desenvolvimento</span><br className="hidden sm:block" />{" "}
+            do seu filho
           </h1>
-          <p className="text-base sm:text-2xl font-semibold text-foreground mb-8 text-balance max-w-2xl mx-auto">
+          <p className="text-base sm:text-xl font-semibold text-foreground mb-8 max-w-2xl mx-auto">
             Transforme o tempo de tela do seu filho em aprendizado <span className="text-primary">divertido</span>
           </p>
         </motion.div>
@@ -696,7 +662,6 @@ export default function LandingPage() {
 
   return (
     <>
-    <TopNotificationBar />
     <ScarcityBanner />
     <div className="min-h-screen font-sans selection:bg-primary/20 selection:text-primary overflow-x-hidden">
       {/* 1 - Hero */}
