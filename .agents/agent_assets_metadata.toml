@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "DaEzRzBSU2nqebUJAcaMe"
+uri = "file://out.tar.gz"
+type = "unspecified"
+title = "Pasta out (build de produção)"
